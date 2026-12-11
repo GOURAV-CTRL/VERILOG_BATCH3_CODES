@@ -1,0 +1,17 @@
+//-----------------------------------------------------------------------------
+// bin2gray.v - 4-bit binary to Gray code converter (All About VLSI)
+//
+//   g[3] = b[3]
+//   g[i] = b[i+1] ^ b[i]      ->  g = b ^ (b >> 1)
+//-----------------------------------------------------------------------------
+`timescale 1ns/1ps
+
+module bin2gray (
+  input  wire [3:0] bin,
+  output wire [3:0] gray
+);
+  assign gray[3] = bin[3];
+  assign gray[2] = bin[3] ^ bin[2];
+  assign gray[1] = bin[2] ^ bin[1];
+  assign gray[0] = bin[1] ^ bin[0];
+endmodule
